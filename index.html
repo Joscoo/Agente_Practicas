@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo-espoch.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asistente Educativo ESPOCH</title>
+  </head>
+  <body style="overflow-x: hidden;">
+    <div id="root"></div>
+    <script>
+      // Forzar scroll al inicio de manera inmediata y agresiva
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      window.addEventListener('beforeunload', function() {
+        window.scrollTo(0, 0);
+      });
+      document.addEventListener('DOMContentLoaded', function() {
+        window.scrollTo(0, 0);
+        setTimeout(() => window.scrollTo(0, 0), 10);
+        setTimeout(() => window.scrollTo(0, 0), 100);
+      });
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
