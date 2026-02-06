@@ -123,6 +123,7 @@ function App() {
         id="resultados"
         title="Generador de Resultados de Aprendizaje"
         description="Crea resultados de aprendizaje efectivos con IA"
+        chatbotUrl="http://rectangularly-unsalutatory-bev.ngrok-free.dev/chatbot/EDW7oOzdb03w7zv8"
       />
 
       {/* Chatbot Actividades */}
@@ -130,6 +131,7 @@ function App() {
         id="actividades"
         title="Generador de Actividades Interactivas"
         description="Diseña actividades innovadoras con ayuda de IA"
+        chatbotUrl="http://rectangularly-unsalutatory-bev.ngrok-free.dev/chatbot/IwWDKQwlEKgxW4Xy"
       />
 
       {/* Footer */}
@@ -193,9 +195,10 @@ interface ChatbotSectionProps {
   id: string
   title: string
   description: string
+  chatbotUrl: string
 }
 
-function ChatbotSection({ id, title, description }: ChatbotSectionProps) {
+function ChatbotSection({ id, title, description, chatbotUrl }: ChatbotSectionProps) {
   const [loaded, setLoaded] = useState(false)
 
   return (
@@ -220,7 +223,7 @@ function ChatbotSection({ id, title, description }: ChatbotSectionProps) {
             </div>
           ) : (
             <iframe
-              src="https://naida-cleanlier-genoveva.ngrok-free.dev/chatbot/YPCax6tKI5084tVN"
+              src={chatbotUrl}
               className="w-full"
               style={{ height: '700px', border: 'none' }}
               allow="microphone"
