@@ -123,7 +123,7 @@ function App() {
         id="resultados"
         title="Generador de Resultados de Aprendizaje"
         description="Crea resultados de aprendizaje efectivos con IA"
-        chatbotUrl="http://rectangularly-unsalutatory-bev.ngrok-free.dev/chatbot/EDW7oOzdb03w7zv8"
+        chatbotUrl="https://rectangularly-unsalutatory-bev.ngrok-free.dev/chatbot/EDW7oOzdb03w7zv8"
       />
 
       {/* Chatbot Actividades */}
@@ -131,7 +131,7 @@ function App() {
         id="actividades"
         title="Generador de Actividades Interactivas"
         description="Diseña actividades innovadoras con ayuda de IA"
-        chatbotUrl="http://rectangularly-unsalutatory-bev.ngrok-free.dev/chatbot/IwWDKQwlEKgxW4Xy"
+        chatbotUrl="https://rectangularly-unsalutatory-bev.ngrok-free.dev/chatbot/IwWDKQwlEKgxW4Xy"
       />
 
       {/* Footer */}
