@@ -1,9 +1,11 @@
 import {
   FaGraduationCap,
   FaLightbulb,
-  FaChalkboardTeacher,
   FaBars,
-  FaTimes
+  FaTimes,
+  FaRobot,
+  FaBrain,
+  FaMagic
 } from 'react-icons/fa'
 import { useState, useEffect } from 'react'
 import './App.css'
@@ -12,7 +14,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    // window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   }, [])
 
   const scrollToSection = (id: string) => {
@@ -85,32 +87,54 @@ function App() {
       </header>
 
       {/* Hero */}
-      <section id="inicio" className="py-12 md:py-16 text-center">
-        <div className="container mx-auto px-4 max-w-4xl">
+      <section id="inicio" className="py-12 md:py-16 text-center relative overflow-hidden">
+        {/* Efectos de fondo */}
+        <div className="absolute inset-0 bg-gradient-to-br from-espoch-green-light/10 via-transparent to-espoch-green-light/10"></div>
+        <div className="absolute top-10 left-10 w-20 h-20 bg-espoch-green-light/20 rounded-full blur-2xl animate-pulse"></div>
+        <div className="absolute bottom-10 right-10 w-32 h-32 bg-espoch-green-light/20 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
+        
+        <div className="container mx-auto px-4 max-w-4xl relative z-10">
+          {/* Badge de IA */}
+          <div className="inline-flex items-center bg-gradient-to-r from-espoch-green to-espoch-green-dark text-white px-6 py-2 rounded-full shadow-lg mb-6">
+            <FaRobot className="mr-2 text-xl" />
+            <span className="font-bold text-sm tracking-wide">AGENTE INTELIGENTE ESPECIALIZADO</span>
+          </div>
+          
           <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-800">
-            Asistente de Teleeducación ESPOCH
+            Asistente de Teleeducación
+            <span className="block text-espoch-green mt-2">Potenciado por IA</span>
           </h2>
           <p className="text-base md:text-lg text-gray-600 mb-6">
-            Herramientas inteligentes para la creación de resultados de
-            aprendizaje y actividades interactivas para docentes
+            Agente inteligente para la creación de resultados de aprendizaje y planificación de actividades interactivas
           </p>
-          <div className="bg-espoch-green-light/20 border-l-4 border-espoch-green rounded-lg p-6 text-left max-w-3xl mx-auto">
-            <h3 className="font-bold text-espoch-green mb-3 text-lg">
-              Diseño Curricular Basado en IA
-            </h3>
+          <div className="bg-white border-2 border-espoch-green rounded-xl p-6 text-left max-w-3xl mx-auto shadow-xl">
+            <div className="flex items-center mb-4">
+              <div className="w-12 h-12 bg-espoch-green rounded-lg flex items-center justify-center mr-3">
+                <FaBrain className="text-white text-2xl" />
+              </div>
+              <h3 className="font-bold text-espoch-green text-lg">
+                Diseño Curricular Inteligente
+              </h3>
+            </div>
             <p className="text-gray-700 text-sm mb-4">
-              Sistema especializado que combina <strong>Taxonomía de Bloom revisada</strong>, 
+              Sistema de <strong>agentes especializados en pedagogía</strong> que combina <strong>Taxonomía de Bloom revisada</strong>, 
               criterios de calidad <strong>CACES</strong> y <strong>metodologías activas</strong> para 
-              generar componentes curriculares de alta calidad académica.
+              generar componentes curriculares de alta calidad académica de forma automatizada.
             </p>
             <div className="grid md:grid-cols-2 gap-4 text-sm">
-              <div>
-                <p className="font-semibold text-espoch-green mb-1">Resultados de Aprendizaje:</p>
-                <p className="text-gray-600">Inferencia automática de niveles cognitivos, integración de contenidos y validación pedagógica</p>
+              <div className="bg-espoch-green-light/10 p-4 rounded-lg">
+                <div className="flex items-center mb-2">
+                  <FaMagic className="text-espoch-green mr-2" />
+                  <p className="font-semibold text-espoch-green">Resultados de Aprendizaje:</p>
+                </div>
+                <p className="text-gray-600">El agente infiere automáticamente niveles cognitivos, integra contenidos y valida calidad pedagógica</p>
               </div>
-              <div>
-                <p className="font-semibold text-espoch-green mb-1">Actividades Interactivas:</p>
-                <p className="text-gray-600">Alineación taxonómica, modalidades apropiadas y criterios de evaluación medibles</p>
+              <div className="bg-espoch-green-light/10 p-4 rounded-lg">
+                <div className="flex items-center mb-2">
+                  <FaMagic className="text-espoch-green mr-2" />
+                  <p className="font-semibold text-espoch-green">Planificación de Actividades:</p>
+                </div>
+                <p className="text-gray-600">El agente diseña planificaciones completas con alineación taxonómica y criterios de evaluación</p>
               </div>
             </div>
           </div>
@@ -123,82 +147,102 @@ function App() {
           <Feature
             icon={<FaGraduationCap />}
             title="Resultados de Aprendizaje"
-            text="Genera resultados medibles basados en Taxonomía de Bloom, con inferencia automática del nivel cognitivo y validación CACES"
+            text="El agente genera resultados medibles con inferencia automática del nivel cognitivo y validación CACES instantánea"
           />
           <Feature
             icon={<FaLightbulb />}
-            title="Actividades Interactivas"
-            text="Diseña actividades estructuradas con alineación pedagógica, criterios de evaluación y metodologías activas"
+            title="Planificación de Actividades"
+            text="El agente diseña planificaciones estructuradas con alineación pedagógica, recursos y rúbricas de evaluación"
           />
           <Feature
-            icon={<FaChalkboardTeacher />}
-            title="Asistencia IA Especializada"
-            text="Expertos en diseño curricular y pedagogía activa que garantizan calidad académica en cada generación"
+            icon={<FaRobot />}
+            title="Agente IA Especializado"
+            text="Sistema inteligente con experiencia en diseño curricular y pedagogía activa que trabaja autónomamente"
           />
         </div>
       </section>
 
       {/* Cómo funciona */}
-      <section className="py-16 bg-gradient-to-br from-espoch-green to-espoch-green-dark text-white">
-        <div className="container mx-auto px-4 max-w-5xl">
+      <section className="py-16 bg-gradient-to-br from-espoch-green to-espoch-green-dark text-white relative overflow-hidden">
+        {/* Elementos decorativos */}
+        <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32"></div>
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full -ml-24 -mb-24"></div>
+        
+        <div className="container mx-auto px-4 max-w-5xl relative z-10">
+          <div className="text-center mb-4">
+            <div className="inline-flex items-center bg-white/20 backdrop-blur-sm px-6 py-2 rounded-full mb-4">
+              <FaBrain className="mr-2 text-xl" />
+              <span className="font-bold text-sm tracking-wide">FUNCIONAMIENTO DEL AGENTE</span>
+            </div>
+          </div>
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-            ¿Cómo funciona?
+            ¿Cómo trabaja el agente inteligente?
           </h2>
           <p className="text-center text-lg mb-10 opacity-90">
-            Sistema integrado de diseño curricular en dos pasos
+            Proceso automatizado de diseño curricular en dos fases
           </p>
           
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border-2 border-white/30 shadow-2xl transform hover:scale-105 transition-transform duration-300">
               <div className="flex items-center mb-4">
-                <div className="w-10 h-10 rounded-full bg-white text-espoch-green font-bold flex items-center justify-center text-xl mr-3">
+                <div className="w-12 h-12 rounded-full bg-white text-espoch-green font-bold flex items-center justify-center text-xl mr-3 shadow-lg">
                   1
                 </div>
-                <h3 className="text-xl font-bold">Genera tu Resultado de Aprendizaje</h3>
+                <h3 className="text-xl font-bold">Fase 1: Generación de RA</h3>
               </div>
-              <ul className="space-y-2 text-sm opacity-90">
-                <li className="flex items-start">
-                  <span className="text-white mr-2 font-bold">•</span>
-                  <span>Proporciona el <strong>tema</strong> y <strong>contenidos</strong> de tu unidad</span>
+              <div className="mb-4">
+                <div className="inline-flex items-center bg-white/20 px-3 py-1 rounded-full text-xs font-bold mb-3">
+                  <FaRobot className="mr-1" /> AGENTE ACTIVO
+                </div>
+              </div>
+              <ul className="space-y-3 text-sm opacity-90">
+                <li className="flex items-start bg-white/5 p-3 rounded-lg">
+                  <span className="text-white mr-2 font-bold text-lg">•</span>
+                  <span>Tú proporcionas: <strong>tema</strong> y <strong>contenidos</strong> de tu unidad</span>
                 </li>
-                <li className="flex items-start">
-                  <span className="text-white mr-2 font-bold">•</span>
-                  <span>La IA infiere automáticamente el nivel cognitivo apropiado</span>
+                <li className="flex items-start bg-white/5 p-3 rounded-lg">
+                  <span className="text-white mr-2 font-bold text-lg">•</span>
+                  <span>El agente <strong>analiza y clasifica</strong> automáticamente el nivel cognitivo</span>
                 </li>
-                <li className="flex items-start">
-                  <span className="text-white mr-2 font-bold">•</span>
-                  <span>Obtienes un RA completo con análisis pedagógico y verificación CACES</span>
+                <li className="flex items-start bg-white/5 p-3 rounded-lg">
+                  <span className="text-white mr-2 font-bold text-lg">•</span>
+                  <span>Resultado: <strong>RA completo validado</strong> con análisis pedagógico CACES</span>
                 </li>
               </ul>
             </div>
 
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border-2 border-white/30 shadow-2xl transform hover:scale-105 transition-transform duration-300">
               <div className="flex items-center mb-4">
-                <div className="w-10 h-10 rounded-full bg-white text-espoch-green font-bold flex items-center justify-center text-xl mr-3">
+                <div className="w-12 h-12 rounded-full bg-white text-espoch-green font-bold flex items-center justify-center text-xl mr-3 shadow-lg">
                   2
                 </div>
-                <h3 className="text-xl font-bold">Diseña Actividades Alineadas</h3>
+                <h3 className="text-xl font-bold">Fase 2: Planificación de Actividades</h3>
               </div>
-              <ul className="space-y-2 text-sm opacity-90">
-                <li className="flex items-start">
-                  <span className="text-white mr-2 font-bold">•</span>
-                  <span>Usa el <strong>Resultado de Aprendizaje</strong> generado en el paso anterior</span>
+              <div className="mb-4">
+                <div className="inline-flex items-center bg-white/20 px-3 py-1 rounded-full text-xs font-bold mb-3">
+                  <FaRobot className="mr-1" /> AGENTE ACTIVO
+                </div>
+              </div>
+              <ul className="space-y-3 text-sm opacity-90">
+                <li className="flex items-start bg-white/5 p-3 rounded-lg">
+                  <span className="text-white mr-2 font-bold text-lg">•</span>
+                  <span>Tú proporcionas el <strong>RA generado</strong> en la fase anterior</span>
                 </li>
-                <li className="flex items-start">
-                  <span className="text-white mr-2 font-bold">•</span>
-                  <span>La IA crea actividades con el nivel taxonómico correcto</span>
+                <li className="flex items-start bg-white/5 p-3 rounded-lg">
+                  <span className="text-white mr-2 font-bold text-lg">•</span>
+                  <span>El agente <strong>diseña la planificación completa</strong> con nivel taxonómico alineado</span>
                 </li>
-                <li className="flex items-start">
-                  <span className="text-white mr-2 font-bold">•</span>
-                  <span>Obtienes instrucciones detalladas, recursos y criterios de evaluación</span>
+                <li className="flex items-start bg-white/5 p-3 rounded-lg">
+                  <span className="text-white mr-2 font-bold text-lg">•</span>
+                  <span>Resultado: <strong>Planificación detallada</strong> con pasos, recursos y rúbricas</span>
                 </li>
               </ul>
             </div>
           </div>
 
-          <div className="mt-8 text-center">
-            <p className="text-sm opacity-75">
-              Nota: El sistema garantiza coherencia pedagógica entre ambos componentes
+          <div className="mt-8 text-center bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+            <p className="text-sm">
+              <strong>Inteligencia Artificial Pedagógica:</strong> El agente garantiza coherencia automática entre ambos componentes curriculares
             </p>
           </div>
         </div>
@@ -208,34 +252,35 @@ function App() {
       <ChatbotSection
         id="resultados"
         stepNumber="1"
-        stepLabel="PRIMER PASO"
-        title="Generador de Resultados de Aprendizaje"
-        description="Diseña Resultados de Aprendizaje basados en competencias, alineados con la Taxonomía de Bloom y criterios CACES"
+        stepLabel="FASE 1: AGENTE DE RESULTADOS"
+        title="Generador Inteligente de Resultados de Aprendizaje"
+        description="Agente especializado en diseño curricular basado en competencias, Taxonomía de Bloom y criterios CACES"
         chatbotUrl="https://rectangularly-unsalutatory-bev.ngrok-free.dev/chatbot/EDW7oOzdb03w7zv8"
         instructions={[
           {
-            title: "¿Qué necesitas proporcionar?",
+            title: "Tú proporcionas:",
             items: [
-              "Tema de la Unidad",
-              "Contenidos específicos de la unidad"
+              "Tema de la Unidad didáctica",
+              "Contenidos específicos que se abordarán"
             ]
           },
           {
-            title: "¿Qué genera el chatbot?",
+            title: "¿Qué hace el agente?",
             items: [
-              "Un Resultado de Aprendizaje completo y medible",
-              "Análisis pedagógico con nivel taxonómico inferido",
-              "Verificación automática de criterios de calidad CACES",
-              "Justificación de la selección del verbo y nivel cognitivo"
+              "Analiza automáticamente el tipo de conocimiento en tus contenidos",
+              "Infiere el nivel cognitivo apropiado (Bloom revisado)",
+              "Genera un RA completo con estructura de 4 componentes",
+              "Valida calidad según criterios CACES instantáneamente",
+              "Proporciona justificación pedagógica de cada decisión"
             ]
           },
           {
-            title: "Características clave:",
+            title: "Capacidades del agente:",
             items: [
-              "Inferencia automática del nivel taxonómico (Bloom revisado)",
+              "Inferencia automática del nivel taxonómico sin intervención humana",
               "Integración inteligente de contenidos sin enumeración",
-              "Cumplimiento de criterios: Claridad, Medibilidad, Alineación",
-              "Redacción con 4 componentes: Verbo + Objeto + Condición + Finalidad"
+              "Validación instantánea: Claridad, Medibilidad, Alineación",
+              "Redacción profesional con estructura probada"
             ]
           }
         ]}
@@ -245,15 +290,16 @@ function App() {
       <div className="py-8 bg-white">
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="flex items-center justify-center">
-            <div className="flex-1 border-t-2 border-gray-300"></div>
-            <div className="px-6 py-3 bg-espoch-green-light text-espoch-green font-bold rounded-full mx-4 text-sm">
-              CONTINÚA CON EL SIGUIENTE PASO
+            <div className="flex-1 border-t-2 border-dashed border-espoch-green"></div>
+            <div className="px-6 py-3 bg-gradient-to-r from-espoch-green to-espoch-green-dark text-white font-bold rounded-full mx-4 text-sm shadow-lg flex items-center">
+              <FaRobot className="mr-2" />
+              EL AGENTE ESPERA TU RA
             </div>
-            <div className="flex-1 border-t-2 border-gray-300"></div>
+            <div className="flex-1 border-t-2 border-dashed border-espoch-green"></div>
           </div>
-          <div className="text-center mt-4">
-            <p className="text-gray-600 text-sm">
-              Utiliza el Resultado de Aprendizaje generado arriba para crear actividades alineadas
+          <div className="text-center mt-4 bg-espoch-green-light/20 p-4 rounded-lg">
+            <p className="text-gray-700 text-sm font-semibold">
+              Copia el Resultado de Aprendizaje generado arriba y úsalo en la siguiente fase para crear la planificación de actividades
             </p>
           </div>
         </div>
@@ -263,35 +309,35 @@ function App() {
       <ChatbotSection
         id="actividades"
         stepNumber="2"
-        stepLabel="SEGUNDO PASO"
-        title="Generador de Actividades Interactivas"
-        description="Crea Actividades de Aprendizaje estructuradas, medibles y alineadas pedagógicamente con metodologías activas"
+        stepLabel="FASE 2: AGENTE DE PLANIFICACIÓN"
+        title="Planificador Inteligente de Actividades Interactivas"
+        description="Agente especializado en diseño de planificaciones didácticas estructuradas con metodologías activas y evaluación alineada"
         chatbotUrl="https://rectangularly-unsalutatory-bev.ngrok-free.dev/chatbot/IwWDKQwlEKgxW4Xy"
         instructions={[
           {
-            title: "¿Qué necesitas proporcionar?",
+            title: "Tú proporcionas:",
             items: [
-              "Resultado de Aprendizaje (RA) de la unidad o tema"
+              "Resultado de Aprendizaje (RA) generado en la Fase 1"
             ]
           },
           {
-            title: "¿Qué genera el chatbot?",
+            title: "¿Qué crea el agente?",
             items: [
-              "Una Actividad Interactiva completa y detallada",
-              "Instrucciones paso a paso con tiempos asignados",
-              "Recursos necesarios y entregables específicos",
-              "Criterios de evaluación medibles (100%)",
-              "Análisis de coherencia pedagógica"
+              "Planificación completa de la actividad interactiva",
+              "Secuencia didáctica paso a paso con tiempos",
+              "Lista de recursos pedagógicos y tecnológicos necesarios",
+              "Rúbrica de evaluación con criterios medibles (100%)",
+              "Análisis de coherencia pedagógica automático"
             ]
           },
           {
-            title: "Características clave:",
+            title: "Capacidades del agente:",
             items: [
-              "Selección automática del tipo de actividad según el nivel del RA",
-              "Alineación cognitiva (la actividad respeta el nivel taxonómico)",
-              "Duración realista basada en la complejidad",
-              "Modalidad apropiada (Individual/Parejas/Grupos/Plenaria)",
-              "Bloqueo de actividades pasivas para RAs de acción"
+              "Selección automática del tipo de actividad según nivel del RA",
+              "Garantiza alineación cognitiva con el nivel taxonómico",
+              "Calcula duración realista basada en complejidad pedagógica",
+              "Determina modalidad óptima (Individual/Parejas/Grupos)",
+              "Bloquea actividades pasivas para RAs de alto nivel"
             ]
           }
         ]}
@@ -413,32 +459,38 @@ function ChatbotSection({ id, stepNumber, stepLabel, title, description, chatbot
           </div>
         )}
 
-        <div className="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300" style={{ minHeight: loaded ? '700px' : 'auto' }}>
+        <div className="bg-white rounded-lg shadow-lg overflow-visible transition-all duration-300" style={{ minHeight: loaded ? '800px' : 'auto' }}>
           {!loaded ? (
             <div className="flex flex-col items-center justify-center py-16 px-4">
               <div className="mb-6 text-center max-w-md">
+                <div className="inline-flex items-center justify-center w-20 h-20 bg-espoch-green rounded-full mb-4 shadow-lg">
+                  <FaRobot className="text-white text-4xl" />
+                </div>
                 <h3 className="text-xl font-bold text-gray-800 mb-2">
-                  Asistente IA Listo para Usar
+                  Agente Inteligente Listo
                 </h3>
                 <p className="text-gray-600 text-sm">
-                  Haz clic en el botón para iniciar la conversación con el chatbot especializado
+                  Haz clic para activar el agente especializado y comenzar la conversación
                 </p>
               </div>
               <button
                 onClick={() => setLoaded(true)}
-                className="bg-espoch-green hover:bg-espoch-green-dark text-white px-10 py-4 rounded-lg text-lg font-semibold transition shadow-lg hover:shadow-xl transform hover:scale-105"
+                className="bg-gradient-to-r from-espoch-green to-espoch-green-dark hover:from-espoch-green-dark hover:to-espoch-green text-white px-10 py-4 rounded-lg text-lg font-semibold transition shadow-lg hover:shadow-xl transform hover:scale-105 flex items-center"
               >
-                Iniciar Asistente
+                <FaBrain className="mr-2" />
+                Activar Agente IA
               </button>
             </div>
           ) : (
-            <iframe
-              src={chatbotUrl}
-              className="w-full"
-              style={{ height: '700px', border: 'none' }}
-              allow="microphone"
-              title={title}
-            />
+            <div style={{ height: '800px', overflow: 'hidden' }}>
+              <iframe
+                src={chatbotUrl}
+                className="w-full h-full"
+                style={{ border: 'none' }}
+                allow="microphone"
+                title={title}
+              />
+            </div>
           )}
         </div>
       </div>
